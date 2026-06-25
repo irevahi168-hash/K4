@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Failure</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #0f0;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .warning {
+            color: #ff0000;
+            font-size: 2rem;
+            font-weight: bold;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: blink 1s infinite;
+            margin-bottom: 30px;
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        .console {
+            background: rgba(0, 20, 0, 0.9);
+            border: 1px solid #0f0;
+            padding: 20px;
+            width: 100%;
+            max-width: 600px;
+            border-radius: 5px;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+            box-sizing: border-box;
+        }
+
+        .line {
+            margin: 10px 0;
+            font-size: 1rem;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .label {
+            color: #88ff88;
+            font-weight: bold;
+        }
+
+        .value {
+            color: #ffffff;
+        }
+
+        .footer {
+            margin-top: 20px;
+            color: #555;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="warning">⚠️ YOUR PHONE IS HACKED! ⚠️</div>
+
+    <div class="console">
+        <div class="line"><span class="label">[>] System Status:</span> <span class="value" style="color: red;">BREACHED</span></div>
+        <div class="line"><span class="label">[>] Fetching Target Credentials...</span></div>
+        <hr style="border-color: #0f0;">
+        
+        <div class="line"><span class="label">[+] IP Address:</span> <span id="ip" class="value">Loading...</span></div>
+        <div class="line"><span class="label">[+] City:</span> <span id="city" class="value">Loading...</span></div>
+        <div class="line"><span class="label">[+] Region:</span> <span id="region" class="value">Loading...</span></div>
+        <div class="line"><span class="label">[+] Country:</span> <span id="country" class="value">Loading...</span></div>
+        <div class="line"><span class="label">[+] ISP Provider:</span> <span id="org" class="value">Loading...</span></div>
+        <div class="line"><span class="label">[+] Browser/OS:</span> <span id="browser" class="value">Loading...</span></div>
+    </div>
+
+    <div class="footer">Just kidding! It's a prank. Your data is safe.</div>
+
+    <script>
+        // ব্রাউজার এবং ওএস এর তথ্য নেওয়া
+        document.getElementById('browser').innerText = navigator.userAgent;
+
+        // ফ্রি API দিয়ে IP এবং লোকেশন বের করা
+        fetch('https://ipapi.co/json/')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('ip').innerText = data.ip || "Unknown";
+                document.getElementById('city').innerText = data.city || "Unknown";
+                document.getElementById('region').innerText = data.region || "Unknown";
+                document.getElementById('country').innerText = data.country_name || "Unknown";
+                document.getElementById('org').innerText = data.org || "Unknown";
+            })
+            .catch(error => {
+                document.getElementById('ip').innerText = "Blocked by AdBlocker";
+                document.getElementById('city').innerText = "N/A";
+                document.getElementById('region').innerText = "N/A";
+                document.getElementById('country').innerText = "N/A";
+                document.getElementById('org').innerText = "N/A";
+            });
+    </script>
+</body>
+</html>
+
